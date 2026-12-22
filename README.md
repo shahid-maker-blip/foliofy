@@ -1,8 +1,70 @@
 # Foliofy
 
-A free portfolio website builder. People choose a theme, fill in their details and publish at their own address, in English and Urdu.
+A free website where anyone can make a portfolio and get a link to put on their CV. No coding needed.
 
-Plain HTML, CSS and JavaScript, with small server functions on Vercel. Supabase handles login, data and files. There is no build step.
+**Live site:** https://foliofy-alpha.vercel.app
+
+![Foliofy home page](docs/home.jpg)
+
+## What it does
+
+- **30 themes** for different kinds of work, each a full web page with its own artwork and animation
+- **Easy to fill in**: answer 10 short questions, or upload a CV (PDF or Word) and check the result
+- **Own address**: each portfolio gets a public link that opens without logging in
+- **English and Urdu** on the same link
+- **30-second view** for employers who are short of time
+- **CV as a PDF**, made from the same details
+- **Messages** from visitors open in WhatsApp or email, addressed to the page owner
+- **Sharing tools**: a preview picture for WhatsApp and LinkedIn, and a QR code
+- **Accounts and admin**: visit counts and messages for users; themes, pages and reports for the admin
+
+## Screenshots
+
+The people shown are made up.
+
+### Choose a theme
+![Theme gallery](docs/themes.jpg)
+
+### Answer simple questions
+The page fills itself in on the right as you go.
+
+![Step-by-step questions](docs/questions.jpg)
+
+### Edit and preview
+![Portfolio editor with a live preview](docs/editor.jpg)
+
+### Publish
+![A published portfolio](docs/portfolio.jpg)
+
+| Urdu version | Picture shown when the link is shared |
+| --- | --- |
+| ![The same portfolio in Urdu](docs/portfolio-urdu.jpg) | ![Link preview card](docs/link-card.jpg) |
+
+### On a phone
+![Portfolio, projects, 30-second view and questions on a phone](docs/phones.jpg)
+
+### CV as a PDF
+![Part of a CV made from the portfolio details](docs/cv-pdf.jpg)
+
+## Built with
+
+| Part | Tools |
+| --- | --- |
+| Pages | HTML, CSS and JavaScript (no framework, no build step) |
+| Animation | GSAP and ScrollTrigger |
+| Server | Vercel functions (Node.js) |
+| Login, database, files | Supabase (PostgreSQL with row level security) |
+| CV reading and making | PDF.js and jsPDF, in the browser |
+
+## Folders
+
+```
+public/     the website: pages, styles, scripts and themes
+api/        server functions: published pages, messages, visits
+supabase/   database setup
+test/       database and CV reader tests, and a local copy of the site
+docs/       screenshots for this file
+```
 
 ## Put it online
 
@@ -56,3 +118,7 @@ npm run dev                          # the whole site at http://localhost:4100
 - **CV as a PDF**: `public/js/cvpdf.js`, made in the browser with jsPDF and Noto Sans (Latin, Greek and Cyrillic letters only, so no Urdu yet).
 - **Picture shown when a link is shared**: `public/js/card.js`. It is made and uploaded each time someone publishes. `public/share.jpg` is used for the site itself.
 - **Messages from visitors**: the form opens WhatsApp or email addressed to the page owner (`public/js/page.js`). A copy goes to their Foliofy account when the visitor gives an email address.
+
+## Author
+
+Made by Shahid Raza ([shahid-maker-blip](https://github.com/shahid-maker-blip)), with the help of AI tools.
