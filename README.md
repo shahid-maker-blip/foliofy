@@ -1,0 +1,49 @@
+# Foliofy
+
+A free portfolio website builder. People choose a theme, fill in their details and publish at their own address, in English and Urdu.
+
+Plain HTML, CSS and JavaScript, with small server functions on Vercel. Supabase handles login, data and files. There is no build step.
+
+## Put it online
+
+### 1. Supabase
+1. Create a free project at supabase.com and wait until it is ready.
+2. Open **SQL Editor**, paste everything from `supabase/setup.sql` and press **Run**.
+3. In the project's API settings, copy the **Project URL** and the **publishable key** (called the anon key in older projects). Never use the secret or service_role key here.
+
+### 2. Vercel
+1. Import this GitHub repository. Keep the framework preset on **Other**.
+2. Add two environment variables, then deploy:
+   - `SUPABASE_URL`: the Project URL
+   - `SUPABASE_PUBLISHABLE_KEY`: the publishable key
+3. If you add them after the first deploy, press **Redeploy**.
+
+### 3. Login settings in Supabase
+1. **Authentication > URL Configuration**: set **Site URL** to your Vercel address. Under **Redirect URLs** add the same address followed by `/**`.
+2. **Email login**: Supabase's built-in email only reaches members of your own Supabase team. Until you add an email service under **SMTP Settings**, turn off **Confirm email** in the Email provider. "Forgot password" emails also need that email service.
+3. **Google login**: in Google Cloud Console create an OAuth client (type: Web application). Add the callback address shown on Supabase's Google provider page as an authorized redirect URI. Copy the client ID and secret into Supabase and turn Google on. The Google button hides itself while this is off.
+
+### 4. Make yourself the admin
+Create an account on your own site first. Then run this in the SQL Editor with your email:
+
+```sql
+insert into public.admins select id from auth.users where email = 'you@example.com';
+```
+
+Open `/admin` on your site.
+
+## Everyday jobs
+- **Add or price a theme**: `/admin` > Add a theme. The price is a label only; the site does not take payments.
+- **Hide a bad page**: `/admin` > Published pages > Hide.
+- **Add a completely new layout**: add an entry to `BASE` in `public/js/render.js` and its styles in `public/css/themes.css`.
+
+## Good to know
+- Free Supabase projects pause after a week with little activity. `vercel.json` opens `/api/ping` once a day to help keep it active. If it still pauses, restore it from the Supabase dashboard.
+- Free storage is 1 GB, shared by all photos and CVs.
+- Everything on a published page is public, including the email address.
+
+## Test on a computer
+```
+cd test && npm install && npm test   # database rules and CV reader
+npm run dev                          # the whole site at http://localhost:4100
+```

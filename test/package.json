@@ -1,0 +1,7 @@
+{
+  "name": "foliofy-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node db.test.mjs && node cv.test.mjs", "dev": "node server.mjs" },
+  "dependencies": { "@electric-sql/pglite": "0.6.4" }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foliofy: make a free portfolio website</title>
+<meta name="description" content="Choose a theme for your line of work, add your details and publish a portfolio at your own address. In English and Urdu.">
+<meta name="theme-color" content="#23204B">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;900&family=Bebas+Neue&family=Caveat:wght@600&family=Figtree:wght@400;500;700&family=Gabarito:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@500;700&family=Space+Grotesk:wght@400;700&display=swap">
+<link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/themes.css">
+</head><body>
+
+<nav class="top dk" aria-label="Main"><a class="logo" href="/" data-l>Foliofy</a><a href="/themes" data-l>Themes</a><a href="/build" data-l>Build</a><a href="/contact" data-l>Contact</a><a href="/account" data-l id="acn" aria-label="Log in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.500 21c.8-5 4-7 8.500-7s7.700 2 8.500 7"/></svg></a></nav>
+<main>
+<div id="v-home">
+<section class="band hero dk"><div class="in"><div class="tx1">
+<h1>Make a portfolio you can put on your CV</h1>
+<p>Type your name, then swipe through the themes to see it in each one.</p>
+<div class="two"><label for="nm">Your name<input id="nm" maxlength="28" placeholder="Hina Baloch"></label><label for="rl">What you do<input id="rl" maxlength="30" placeholder="Architect"></label></div>
+<p class="addr">Your address would be <span class="host"></span>/<b class="slug">your-name</b></p>
+<div class="row"><a class="btn go" href="/themes" data-l>See all themes</a><button id="spin">Surprise me</button></div>
+</div><div><div id="flow"></div><div class="nav2"><button id="fl" aria-label="Previous theme">←</button><b id="fnm"></b><button id="frt" aria-label="Next theme">→</button></div></div></div></section>
+<section class="band"><div class="in qz"><div class="rv"><h2>Find your theme in two taps</h2><h3>My work is in</h3><div class="chips" id="q1"></div><h3>I want it to feel</h3><div class="chips" id="q2"></div></div><div class="res" id="res" aria-label="Matching themes"></div></div></section>
+<section class="band dk"><div class="in dm"><div><h2>One link that works harder</h2><div class="opt" id="dmo"><button data-d="0" aria-pressed="true"><b>The full page</b>Your theme, photos, projects and results.</button><button data-d="1" aria-pressed="false"><b>The 30-second view</b>The key facts on one screen, for a busy employer.</button><button data-d="2" aria-pressed="false"><b>The Urdu version</b>The same address, in English or اردو.</button></div></div><div id="dmv" class="long" tabindex="0" aria-label="Example portfolio"></div></div></section>
+<section class="band" style="background:var(--pop)"><div class="in mb"><div class="ctl"><h2 class="rv">Try building one</h2><label for="ms">Theme<select id="ms"></select></label><div><label for="su">Your summary<textarea id="su" rows="4" maxlength="600" placeholder="Who you are, what you do well and what work you are looking for."></textarea></label><small id="sc" style="font-size:14px;color:var(--soft)">Up to 600 characters</small></div><fieldset><legend>Accent colour</legend><div class="row" id="mc"></div></fieldset><fieldset><legend>Sections</legend><div class="chips" id="mt"></div></fieldset><div class="row"><button class="go" id="full">Open the full editor</button><button id="pub">Try Publish</button></div><div id="bar"><i></i></div><p id="done" aria-live="polite"></p></div><div id="mbv" class="long" tabindex="0" aria-label="Your sample portfolio"></div></div></section>
+<section class="band" style="background:var(--hot);color:var(--onhot)"><div class="in hd"><h2 style="max-width:16ch">Find a design that fits your work</h2><a class="btn" style="background:var(--onhot);border-color:var(--onhot);color:#fff" href="/themes" data-l>Find yours</a></div></section>
+</div>
+<div id="v-themes" hidden>
+<section class="band" style="padding-top:28px"><div class="in"><div class="hd"><h2>Themes</h2><label for="q" style="flex:0 1 320px">Search<input id="q" type="search" placeholder="Teacher, dark, photos"></label></div>
+<div class="chips" id="chips" style="margin-top:16px"></div><p id="cnt" aria-live="polite" style="margin:16px 0 0;color:var(--soft)"></p><div id="grid"></div></div></section>
+</div>
+<div id="v-build" hidden>
+<section class="band" style="padding-block:28px"><div class="in"><div class="edw" id="ed"><div class="fm"><div class="edh"><h2>Build your portfolio</h2><label for="e-slug">Your address<span class="adr"><span class="host"></span>/<input id="e-slug" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="your-name"></span></label><div class="pg"><i id="pgb"></i></div><p class="nt"><span id="pgt"></span> <span id="svd" aria-live="polite"></span></p><p class="nt" id="sls" aria-live="polite"></p><div class="row"><button class="sm" id="imp">Fill from my CV</button><button class="sm" id="impt">Paste text</button><input type="file" id="impf" accept="application/pdf,.pdf" hidden></div><p class="nt" id="impm" aria-live="polite"></p></div><div id="fms"></div><button class="sm" id="reset">Start again</button></div>
+<div class="pvs"><div class="chips" id="vb" role="group" aria-label="Preview type" style="margin-bottom:10px"><button data-q="0" aria-pressed="true">Full page</button><button data-q="1" aria-pressed="false">30-second view</button><button data-q="u" aria-pressed="false" lang="ur">اردو</button></div><div id="epv" class="long" tabindex="0" aria-label="Live preview of your portfolio"></div><div class="ebar"><button class="go pubb">Publish</button></div></div></div>
+<div id="tabs"><button data-m="" aria-pressed="true">Edit</button><button data-m="p" aria-pressed="false">Preview</button><button class="go pubb">Publish</button></div></div></section>
+<div id="undo" hidden role="status"><span id="unt"></span><button class="go sm" id="unb">Undo</button></div>
+<dialog id="pdl" aria-labelledby="pdh"></dialog>
+</div>
+<div id="v-contact" hidden>
+<section class="band" style="padding-top:28px;background:var(--pop)"><div class="in ct2"><div><h2>Tell us what you need</h2><p>Ask a question, report a problem or suggest a theme you would like to see here.</p>
+<svg viewBox="0 -30 400 290" width="100%" aria-hidden="true"><path d="M70 100l130-70 130 70v120H70z" fill="var(--deep)"/><g id="ltr"><rect x="98" y="76" width="204" height="130" rx="10" fill="#fff"/><path d="M124 104h100M124 126h150M124 148h124" stroke="#23204B" stroke-width="9" stroke-linecap="round"/></g><path d="M70 100l130 82 130-82v130H70z" fill="var(--hot)"/><path d="M70 230l100-68 30 20 30-20 100 68z" fill="var(--sup)"/></svg></div>
+<form id="cf" novalidate><label for="cn">Name<input id="cn" autocomplete="name"></label><label for="ce">Email<input id="ce" type="email" autocomplete="email"></label><label for="cm">Message<textarea id="cm" rows="5"></textarea></label><p class="err" id="cer" aria-live="polite"></p><button class="go">Send message</button></form></div></section>
+</div>
+<div id="v-account" hidden><section class="band" style="padding-block:28px"><div class="in" id="acv"></div></section></div>
+<div id="v-admin" hidden><section class="band" style="padding-block:28px"><div class="in" id="adv"></div></section></div>
+<dialog id="ldl" class="box" aria-labelledby="ldh"></dialog>
+<dialog id="tdl" class="box wide" aria-labelledby="tdh"></dialog>
+</main>
+<footer class="band dk" style="padding-block:28px"><div class="in hd"><b style="font:700 22px Gabarito,sans-serif">Foliofy</b><span style="color:var(--on2);font-size:15px">The people shown in the themes are made up.</span></div></footer>
+<dialog id="dlg" aria-labelledby="dn"><div class="dh"><div><b id="dn"></b><small id="df"></small></div><button id="cl">Close</button></div><div id="pvw" class="long" tabindex="0" aria-label="Theme preview"></div><div class="df"><span id="sws" style="display:flex;gap:6px;--rim:var(--deep)"></span><button id="p1" aria-label="Previous theme">←</button><button id="n1" aria-label="Next theme">→</button><button class="go" id="use">Use this theme</button><p id="msg" aria-live="polite"></p></div></dialog>
+
+<script src="/vendor/supabase.js" defer></script>
+<script src="/vendor/qrcode.js" defer></script>
+<script type="module" src="/js/app.js"></script>
+</body></html>
