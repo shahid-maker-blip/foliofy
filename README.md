@@ -48,3 +48,10 @@ Open `/admin` on your site.
 cd test && npm install && npm test   # database rules and CV reader
 npm run dev                          # the whole site at http://localhost:4100
 ```
+
+## How a few parts work
+
+- **Step-by-step questions**: `public/js/guide.js`. Questions are in the `ST` list, suggested skills in `IDEAS`.
+- **CV as a PDF**: `public/js/cvpdf.js`, made in the browser with jsPDF and Noto Sans (Latin, Greek and Cyrillic letters only, so no Urdu yet).
+- **Picture shown when a link is shared**: `public/js/card.js`. It is made and uploaded each time someone publishes. `public/share.jpg` is used for the site itself.
+- **Messages from visitors**: the form opens WhatsApp or email addressed to the page owner (`public/js/page.js`). A copy goes to their Foliofy account when the visitor gives an email address.

@@ -27,7 +27,9 @@ const upload=async(name,body,type)=>{const path=user.id+'/'+name,{error}=await s
 const blob=u=>{const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})};
 export const pushFiles=async D=>{let n=0;for(const k of['photo','cover'])if(D[k]?.startsWith('data:')){const v=D[k],u=await upload(k+'.jpg',blob(v),'image/jpeg');if(D[k]==v){D[k]=u;n++}}
 for(const x of D.proj)if(x.img?.startsWith('data:')){x.id||=Math.random().toString(36).slice(2,10);const v=x.img,u=await upload('p-'+x.id+'.jpg',blob(v),'image/jpeg');if(x.img==v){x.img=u;n++}}
-if(D.cv?.file){const f=D.cv,u=await upload('cv.pdf',f.file,'application/pdf');if(D.cv==f){D.cv={name:f.name,size:f.size,url:u};n++}}return n};
+if(D.cv?.file){const f=D.cv,u=await upload('cv.pdf',f.file,'application/pdf');if(D.cv==f){D.cv={name:f.name,size:f.size,url:u,...(f.made&&{made:1})};n++}}return n};
+// The picture shown when the link is shared. A new address each time, so WhatsApp does not keep the old one
+export const pushCard=u=>upload('card.jpg',blob(u),'image/jpeg');
 export const loadDraft=async()=>(await sb.from('drafts').select('data').eq('user_id',user.id).maybeSingle()).data?.data||null;
 export const saveDraft=async D=>say((await sb.from('drafts').upsert({user_id:user.id,data:D,updated_at:new Date().toISOString()})).error);
 // What the public can read: hidden sections and private numbers are taken out before sending
