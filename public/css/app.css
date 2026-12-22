@@ -41,7 +41,7 @@ label{font-weight:700;font-size:15px;display:block}label input,label textarea,la
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:26px 16px;margin-top:22px}
 
 .edw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:36px;align-items:start}.edh{display:grid;gap:12px;margin-bottom:18px}
-.adr{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:var(--card);padding-left:14px;font-weight:400;margin-top:6px}.adr input{border:0;margin:0;padding-left:2px;background:none}
+.adr{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:var(--card);padding-left:14px;font-weight:400;margin-top:6px}.adr .host{flex:none;white-space:nowrap}.adr input{flex:1;min-width:0;width:0;border:0;margin:0;padding-left:2px;background:none}
 .pg{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;background:var(--hot);transition:width .4s}
 .nt{margin:0;font-size:15px;color:var(--soft)}
 .edw details{background:var(--card);border:2px solid var(--line);border-radius:16px;margin-bottom:10px}.edw summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font:700 18px Gabarito,sans-serif;min-height:52px}.edw summary::-webkit-details-marker{display:none}.edw summary span{margin-left:auto;font:500 14px Figtree,sans-serif;color:var(--soft);text-align:right}.edw summary::after{content:"+";font-size:24px;line-height:1;width:18px;text-align:center}.edw details[open]>summary::after{content:"−"}

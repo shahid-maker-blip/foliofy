@@ -10,6 +10,9 @@ let fav=mem('fav')||[],cat='All',cur=0,acc=0,pos=3,goal=3,auto=!calm,mt=T.find(t
 const typed=()=>({n:$('nm').value.trim(),r:$('rl').value.trim(),u:$('su').value.trim()});
 // Puts a working page inside a preview box and stops the one that was there before
 const runs=new Map,stage=(b,html,o={})=>{runs.get(b)?.();b.innerHTML=html;const w=b.querySelector('.w');runs.set(b,w?live(w,{scroller:b,...o}):()=>{})};
+// Theme previews are the real page shrunk to fit. The size is measured here because Safari gets the CSS-only version wrong
+const fit=new ResizeObserver(l=>{for(const{target:e}of l)if(e.clientWidth)e.style.setProperty('--z',e.clientWidth/(e.classList.contains('tall')?480:1280))});
+new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType==1){if(n.matches('.tn'))fit.observe(n);n.querySelectorAll('.tn').forEach(x=>fit.observe(x))}}).observe(document.body,{childList:true,subtree:true});
 const card=t=>`<div class="cw"><div class="card" role="button" tabindex="0" data-t="${t.id}" aria-label="Preview ${t.nm} theme">${thumb(t,typed())}<div class="meta"><b>${t.nm}</b><span>${E(t.price||'Free')}</span></div><div class="for">${t.f}</div></div><button class="hrt" data-h="${t.id}" aria-label="Save ${t.nm}" aria-pressed="${fav.includes(t.id)}"><svg viewBox="0 0 24 24"><path d="M12 20C5 15 3 11 3 8a4.6 4.6 0 0 1 9-1.500A4.600 4.600 0 0 1 21 8c0 3-2 7-9 12z"/></svg></button></div>`;
 const open=id=>{cur=T.findIndex(t=>t.id==id);acc=0;$('dlg').showModal();$('pvw').scrollTop=0;show()};
 $('dlg').addEventListener('close',()=>stage($('pvw'),''));
