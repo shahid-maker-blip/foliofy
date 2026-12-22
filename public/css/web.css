@@ -86,3 +86,4 @@
 .nv nav a.lo{display:none}@container w (max-width:1000px){.nv nav a.lo{display:block}}@container w (min-width:1001px) and (max-width:1240px){.nv nav a{padding-inline:8px;font-size:14px}}
 .w .mr article{display:block}.w .mr h3{margin-bottom:8px}
 .w .mqs{margin-top:clamp(26px,3cqw,44px)}
+.w .dl{display:grid;gap:7px;margin-top:10px}.w .dl li{position:relative;padding-inline-start:20px}.w .dl li::before{content:"";position:absolute;inset-inline-start:3px;top:.66em;width:7px;height:7px;border-radius:50%;background:var(--ax)}.w .dh1{font-weight:700;margin-top:12px}.w .dp{margin-top:14px}

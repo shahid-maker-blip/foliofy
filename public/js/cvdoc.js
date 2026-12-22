@@ -46,9 +46,9 @@ const DEG=/\b(b\.?s\.?c?|m\.?s\.?c?|b\.?a|m\.?a|bba|mba|b\.?e|b\.?tech|m\.?tech|
 const span=s=>{const m=s.match(RG);if(!m)return'';const e=m[2]?.replace(/^(present|current|now|today|till date|date|ongoing|continue)$/i,'now');return e?`${m[1]} to ${/^\d{2}$/.test(e)?m[1].slice(-4,-2)+e:e}`:m[1]};
 const join=(a,b)=>/[-‐]$/.test(a)&&/^[a-z]/.test(b)?a.replace(/[-‐]$/,'')+b:a+' '+b;
 const bodyText=l=>{const o=[];let lab=0;for(const s of l){const t=tidy2(s.t.replace(BU,''));if(!t)continue;const p=o.at(-1);if(p&&!s.bul&&!LABEL.test(t)&&(s.prev?.full!==false||/^[a-z(&]/.test(t)||/(,|&|\b(and|of|for|in|the|to|with|a))$/i.test(p.t))&&(!/[.!?:]$/.test(p.t)||/^[a-z]/.test(t))&&p.n!=='h'){p.t=join(p.t,t);continue}o.push({t,b:s.bul||s.x0>s.base+5,n:/:$/.test(t)?'h':''})}
-let r='';for(const x of o){if(x.n=='h'){r+=(r&&!/[.!?]$/.test(r)?'. ':r?' ':'')+x.t;lab=1;continue}const c=lab&&x.b&&!LABEL.test(x.t);r+=!r?x.t:/:$/.test(r)?' '+x.t:c?', '+x.t:(/[.!?]$/.test(r)?' ':'. ')+x.t;if(!x.b)lab=0}return r&&!/[.!?]$/.test(r)?r+'.':r};
+return o.map(x=>x.t).join('\n')};
 const tidy2=s=>s.replace(/\s+/g,' ').trim();
-const clip=(s,n)=>s.length<=n?s:(s.slice(0,n).match(/^[\s\S]*[.!?](?=\s)/)?.[0]||s.slice(0,n).replace(/\s\S*$/,''));
+const clip=(s,n)=>s.length<=n?s:(s.slice(0,n).match(/^[\s\S]*(?=\n)/)?.[0]||s.slice(0,n).match(/^[\s\S]*[.!?](?=\s)/)?.[0]||s.slice(0,n).replace(/\s\S*$/,''));
 const THEAD=t=>t.length<140&&t.split(/\s*[|\u2003]\s*|\s+/).filter(Boolean).every(w=>/^(degree|certificates?|qualifications?|exams?|examination|passed|institut(e|ion)s?|board|\/|university|school|college|year|session|passing|of|grades?|marks|obtained|total|division|percentage|c?gpa|subjects?|majors?|company|organi[sz]ation|designation|position|duration|from|to|s\.?no\.?|sr\.?|#|&|and|name|title|issued|by|date)$/i.test(w))&&/\s/.test(t);
 export const entries=(l,kind)=>{l=l.filter(s=>s.t&&!THEAD(s.t));if(!l.length)return[];
 // a date range that wraps in the side column belongs to the first line
@@ -66,7 +66,7 @@ if(!s&&kind!='proj'&&c.length<110&&!(/[.]$/.test(c)&&c.split(' ').length>6)){s=c
 t=tidy(t);s=tidy(s);if(!s||kind=='proj'){const c=kind=='proj'?t.split(/\s+[–—-]\s+|\s*[|:]\s*/).map(tidy):cut(t);if(c.length>1&&c[0]&&(kind=='proj'||c[1])){t=c[0];s=[kind=='proj'?c.slice(1).join(', '):c[1],s].filter(Boolean).join(', ')}}
 const sw=kind=='exp'?ROLE.test(s)&&!ROLE.test(t):kind=='edu'&&DEG.test(s)&&!DEG.test(t)&&SCHOOL.test(t);if(sw)[t,s]=[s,t];
 s=s.split(/\s*\|\s*/).filter((x,j)=>!j||!place(x)).join(' | ');let b=e.slice(n);if(kind=='proj')b=b.map(x=>({...x,t:x.t.replace(/^(live( web application| demo| link| site)?|demo|link|url|website|github|source code)\s*:?\s*https?:\S+\s*$/i,'').replace(/^https?:\S+\s*$/,'')})).filter(x=>x.t);
-return{t:tidy(t).slice(0,120),s:tidy(s).slice(0,140),y:y.slice(0,40),d:clip(bodyText(b),600),u:url}}).filter(x=>x.t)};
+return{t:tidy(t).slice(0,120),s:tidy(s).slice(0,140),y:y.slice(0,40),d:clip(bodyText(b),1500),u:url}}).filter(x=>x.t)};
 // Lists such as "Certificate, issuer, 2024", one per bullet or line
 const listed=l=>{const o=[];for(const s of l){const t=tidy2(s.t.replace(BU,''));if(o.length&&!s.bul&&s.gap<1.15&&(o.at(-1).bul&&l.some(x=>x.bul)))o.at(-1).t+=' '+t;else o.push({t,bul:s.bul,side:s.side})}return o.map(x=>{const y=span(x.side.join(' '))||span(x.t),[t,s]=cut(tidy2(x.t.replace(RG,' ').replace(/\(\s*\)/g,'')));return{t:t.slice(0,120),s:s.slice(0,140),y}}).filter(x=>x.t)};
 const plain=l=>l.map(s=>(s.bul&&!BU.test(s.t)?'• ':'')+s.t+(s.side.length?' '+(span(s.side.join(' '))||''):''));
