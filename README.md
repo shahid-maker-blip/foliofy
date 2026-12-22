@@ -35,7 +35,8 @@ Open `/admin` on your site.
 ## Everyday jobs
 - **Add or price a theme**: `/admin` > Add a theme. The price is a label only; the site does not take payments.
 - **Hide a bad page**: `/admin` > Published pages > Hide.
-- **Add a completely new layout**: add an entry to `BASE` in `public/js/render.js` and its styles in `public/css/themes.css`.
+- **Add a completely new layout**: add an entry to `public/js/themes.js`, its look to `SKINS` in `public/js/web.js`, its opening picture to `public/js/scenes.js`, and any extra styles to `public/css/web.css`. Movement and interactive parts are in `public/js/live.js`.
+- **Animations** use GSAP and ScrollTrigger (`public/vendor`), under GreenSock's standard licence: https://gsap.com/standard-license
 
 ## Good to know
 - Free Supabase projects pause after a week with little activity. `vercel.json` opens `/api/ping` once a day to help keep it active. If it still pauses, restore it from the Supabase dashboard.
