@@ -51,6 +51,7 @@ npm run dev                          # the whole site at http://localhost:4100
 
 ## How a few parts work
 
+- **Reading a CV**: `public/js/cvdoc.js` reads PDF and Word files by layout (columns, bold text, dates beside entries); `public/js/cvread.js` reads pasted text. Sections such as interests and awards go to "More".
 - **Step-by-step questions**: `public/js/guide.js`. Questions are in the `ST` list, suggested skills in `IDEAS`.
 - **CV as a PDF**: `public/js/cvpdf.js`, made in the browser with jsPDF and Noto Sans (Latin, Greek and Cyrillic letters only, so no Urdu yet).
 - **Picture shown when a link is shared**: `public/js/card.js`. It is made and uploaded each time someone publishes. `public/share.jpg` is used for the site itself.

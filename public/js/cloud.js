@@ -34,7 +34,7 @@ export const loadDraft=async()=>(await sb.from('drafts').select('data').eq('user
 export const saveDraft=async D=>say((await sb.from('drafts').upsert({user_id:user.id,data:D,updated_at:new Date().toISOString()})).error);
 // What the public can read: hidden sections and private numbers are taken out before sending
 export const publicCopy=D=>{const p=JSON.parse(JSON.stringify(D)),h=p.hide||[];delete p.at;delete p.slug;if(p.noph)delete p.phone;if(p.cv)p.cv={name:p.cv.name,url:p.cv.url};
-if(h.includes('ab')){p.sum='';p.ur={...p.ur,sum:''}}if(h.includes('sk')){p.skills=[];p.ur={...p.ur,skills:''}}if(h.includes('ex'))p.exp=[];if(h.includes('pr'))p.proj=[];if(h.includes('ed'))p.edu=[];if(h.includes('ce'))p.cert=[];if(h.includes('la')){p.langs=[];p.ur={...p.ur,langs:''}}if(h.includes('ct')){p.email=p.phone=p.wa='';p.links=[];p.cv=null}return p};
+if(h.includes('ab')){p.sum='';p.ur={...p.ur,sum:''}}if(h.includes('sk')){p.skills=[];p.ur={...p.ur,skills:''}}if(h.includes('ex'))p.exp=[];if(h.includes('pr'))p.proj=[];if(h.includes('ed'))p.edu=[];if(h.includes('ce'))p.cert=[];if(h.includes('mo'))p.more=[];if(h.includes('la')){p.langs=[];p.ur={...p.ur,langs:''}}if(h.includes('ct')){p.email=p.phone=p.wa='';p.links=[];p.cv=null}return p};
 export const slugState=async s=>{if(!sb)return'';const{data}=await sb.rpc('slug_state',{p_slug:s});return data||''};
 export const publish=async(slug,D)=>say((await sb.rpc('publish_page',{p_slug:slug,p_data:publicCopy(D)})).error);
 export const myPage=async()=>(await sb.from('pages').select('slug,hidden,updated_at').eq('user_id',user.id).maybeSingle()).data;
