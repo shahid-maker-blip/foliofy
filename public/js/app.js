@@ -254,3 +254,6 @@ const signed=async(u,ev)=>{const a=$('acn');a.classList.toggle('on',!!u);a.ariaL
 cloud.onUser(signed);chips();draw();place();route();
 cloud.init().then(async()=>{const r=await cloud.themes();if(r.length)setThemes(r);await signed(cloud.me());slugSoon()});
 {const a=new URLSearchParams(location.search).get('about');if(a&&/^[a-z0-9-]{3,40}$/.test(a)&&!$('cm').value)$('cm').value=`About the page ${location.host}/${a}: `}
+// Visits: each browser counts once a day. If the count cannot load, nothing is shown.
+{const d=new Date().toDateString();let seen;try{seen=localStorage.getItem('visit-day')==d}catch{}
+fetch('/api/count?s=foliofy',{method:seen?'GET':'POST'}).then(r=>r.ok?r.json():Promise.reject()).then(({n})=>{try{localStorage.setItem('visit-day',d)}catch{}if(n>0){const v=document.getElementById('vc');v.textContent=n.toLocaleString('en')+(n==1?' visit':' visits')+' · ';v.hidden=false}}).catch(()=>{})}

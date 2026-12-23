@@ -2,7 +2,7 @@
 import http from 'http';import fs from 'fs';import path from 'path';import{makeDb}from'./db.mjs';
 const PORT=process.env.PORT||4100,root=new URL('../public/',import.meta.url).pathname,{db,as}=await makeDb(),files=new Map;
 process.env.SUPABASE_URL=`http://localhost:${PORT}/sb`;process.env.SUPABASE_ANON_KEY='anon';
-const api={};for(const f of['config','do','page','ping'])api[f]=(await import(`../api/${f}.js`)).default;
+const api={};for(const f of['config','count','do','page','ping'])api[f]=(await import(`../api/${f}.js`)).default;
 const MIME={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml'},ID=/^[a-z_]+$/;
 const sess=u=>({access_token:'h.'+Buffer.from(JSON.stringify({sub:u.id,exp:Date.now()/1000+3600|0})).toString('base64url')+'.s',token_type:'bearer',expires_in:3600,expires_at:Date.now()/1000+3600|0,refresh_token:u.id,user:{id:u.id,email:u.email,aud:'authenticated',app_metadata:{},user_metadata:{},created_at:''}});
 const who=q=>{try{return JSON.parse(Buffer.from((q.headers.authorization||'').split('.')[1],'base64url')).sub}catch{return null}};

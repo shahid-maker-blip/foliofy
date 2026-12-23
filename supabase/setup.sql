@@ -184,6 +184,29 @@ revoke execute on function public.publish_page(text, jsonb), public.admin_pages(
 grant execute on function public.publish_page(text, jsonb), public.admin_pages(), public.admin_hide(text, boolean), public.delete_me() to authenticated;
 grant execute on function public.is_admin(), public.slug_state(text), public.get_page(text), public.add_visit(text), public.send_message(text, text, text, text) to anon, authenticated;
 
+-- Total visits to the main sites, shown at the bottom of each one
+create table if not exists public.site_visits (
+  site text primary key check (site in ('foliofy', 'portfolio')),
+  n bigint not null default 0
+);
+alter table public.site_visits enable row level security;
+revoke all on public.site_visits from anon, authenticated;
+
+create or replace function public.site_count(p_site text, p_add boolean) returns bigint
+language plpgsql security definer set search_path = '' as $$
+declare t bigint;
+begin
+  if p_add then
+    insert into public.site_visits (site, n) values (p_site, 1)
+    on conflict (site) do update set n = public.site_visits.n + 1 returning n into t;
+  else
+    select n into t from public.site_visits where site = p_site;
+  end if;
+  return coalesce(t, 0);
+end $$;
+revoke execute on function public.site_count(text, boolean) from public;
+grant execute on function public.site_count(text, boolean) to anon, authenticated;
+
 -- Photos and CVs
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('media', 'media', true, 5242880, array['image/jpeg','application/pdf'])
