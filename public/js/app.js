@@ -254,6 +254,11 @@ const signed=async(u,ev)=>{const a=$('acn');a.classList.toggle('on',!!u);a.ariaL
 cloud.onUser(signed);chips();draw();place();route();
 cloud.init().then(async()=>{const r=await cloud.themes();if(r.length)setThemes(r);await signed(cloud.me());slugSoon()});
 {const a=new URLSearchParams(location.search).get('about');if(a&&/^[a-z0-9-]{3,40}$/.test(a)&&!$('cm').value)$('cm').value=`About the page ${location.host}/${a}: `}
-// Visits: each browser counts once a day. If the count cannot load, nothing is shown.
-{const d=new Date().toDateString();let seen;try{seen=localStorage.getItem('visit-day')==d}catch{}
-fetch('/api/count?s=foliofy',{method:seen?'GET':'POST'}).then(r=>r.ok?r.json():Promise.reject()).then(({n})=>{try{localStorage.setItem('visit-day',d)}catch{}if(n>0){const v=document.getElementById('vc');v.textContent=n.toLocaleString('en')+(n==1?' visit':' visits')+' · ';v.hidden=false}}).catch(()=>{})}
+// Visits: each browser counts once a day. The card shows once the number has loaded, drawn like a digital display.
+{const d=new Date().toDateString(),box=document.getElementById('vc'),out=box.querySelector('div');let seen;try{seen=localStorage.getItem('visit-day')==d}catch{}
+const H=y=>`10,${y} 15,${y-5} 45,${y-5} 50,${y} 45,${y+5} 15,${y+5}`,V=(x,y)=>`${x},${y} ${x+5},${y+5} ${x+5},${y+34} ${x},${y+39} ${x-5},${y+34} ${x-5},${y+5}`;
+const SEG=[H(7),V(52,9),V(52,52),H(93),V(8,52),V(8,9),H(50)],ON=['012345','12','01346','01236','1256','02356','023456','012','0123456','012356'];
+const draw=n=>{out.innerHTML=String(n).padStart(4,' ').replace(/./g,c=>`<svg viewBox="0 0 60 100" aria-hidden="true">${SEG.map((s,i)=>`<polygon points="${s}"${c!=' '&&ON[c].includes(i)?' class="on"':''}/>`).join('')}</svg>`)};
+fetch('/api/count?s=foliofy',{method:seen?'GET':'POST'}).then(r=>r.ok?r.json():Promise.reject()).then(({n})=>{try{localStorage.setItem('visit-day',d)}catch{}if(!(n>0))return;out.setAttribute('aria-label',n.toLocaleString('en'));draw(n);box.hidden=false;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now(),step=t=>{const k=Math.min(1,Math.max(0,t-t0)/1100);draw(Math.round(n*(1-(1-k)**3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.6}).observe(box)}).catch(()=>{})}
