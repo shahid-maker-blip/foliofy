@@ -86,6 +86,9 @@ dialog button{padding:8px 16px}dialog .go{flex:1;max-width:320px}.df{justify-con
 #gv{overflow-y:auto;border-left:1px solid var(--line);background:#fff}@media(max-width:960px){.gm2{grid-template-columns:minmax(0,1fr)}#gv{display:none}}@media(max-width:560px){.gt{grid-template-columns:1fr 1fr;gap:10px}#gd .go{flex:0 1 180px}}
 #gd .gq .go{max-width:none}.shp{margin:0}.shp img{width:100%;aspect-ratio:1200/630;border-radius:14px;display:block;border:1px solid var(--line)}.shp figcaption{margin-top:6px}
 
+/* Keeps a preview's own menu below the site menu */
+.long{isolation:isolate}
+
 /* Visit count on the home page */
 .vis p{margin:0 0 8px;font:700 22px/1.2 Gabarito,sans-serif}.vis div{display:flex;gap:8px}
 .vtl{position:relative;width:62px;height:82px;flex:0 1 auto;overflow:hidden;border-radius:18px;background:#fff;color:var(--deep);box-shadow:0 6px 0 var(--onhot)}
