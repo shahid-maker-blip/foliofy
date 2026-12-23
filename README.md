@@ -16,7 +16,7 @@ A free website where anyone can make a portfolio and get a link to put on their 
 - **CV as a PDF**, made from the same details
 - **Messages** from visitors open in WhatsApp or email, addressed to the page owner
 - **Sharing tools**: a preview picture for WhatsApp and LinkedIn, and a QR code
-- **Visit count** for the whole site, shown as a digital display on the home page (one per browser per day)
+- **Visit count** for the whole site, shown on rolling number tiles on the home page (one per browser per day)
 - **Accounts and admin**: visit counts and messages for users; themes, pages and reports for the admin
 
 ## Screenshots
